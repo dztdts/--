@@ -1,0 +1,20 @@
+import { createApp } from 'vue'
+import { createPinia } from 'pinia'
+import ElementPlus from 'element-plus'
+import 'element-plus/dist/index.css'
+import zhCn from 'element-plus/dist/locale/zh-cn.mjs'
+import router from '@/router'
+import App from '@/App.vue'
+import { initMockData } from '@/mock/initData'
+import '@/assets/styles/global.scss'
+
+const app = createApp(App)
+
+// 初始化种子数据
+initMockData()
+
+app.use(createPinia())
+app.use(router)
+app.use(ElementPlus, { locale: zhCn })
+
+app.mount('#app')
